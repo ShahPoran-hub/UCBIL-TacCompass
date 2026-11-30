@@ -3,100 +3,206 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Master Tax Matrix · UCB Investment</title>
+<title>TaxCompass · UCB Investment</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&family=Hind+Siliguri:wght@600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a printed house rate sheet: exact, calm, nothing extra.
-   IDEA: the master matrix as a single ruled sheet, with numbered footnotes that resolve below it.
-   PICTURE: the table itself, under a white letterhead with the UCB Investment logo.
-   COLOUR and TYPE: logo palette: white, charcoal #231F20, UCB red #E8252C for highlights and footnote numbers; Barlow.
-   LAYOUT: letterhead, title + key, search and filters, table, open items, grey footer with the tick. */
-:root{color-scheme:light dark;--red:#E8252C;--char:#231F20;--grey:#939598;--tg:#606060;
+/* VOICE: plain, exact, trustworthy; an internal reference an RM can quote from.
+   IDEA: the house rate card: one instrument, one holder, the four answers that matter.
+   PICTURE: the finder: holder switch, instrument chips, a charcoal answer card.
+   COLOUR and TYPE: logo palette: white, charcoal #231F20, UCB red #E8252C, grey #939598; Barlow (DIN-like, as in the logo).
+   LAYOUT: white header with both logos, red notice strip, finder, matrix table, examples, open items, guide, grey footer with the tick. */
+:root{color-scheme:light dark;--red:#E8252C;--red2:#A3202B;--char:#231F20;--grey:#939598;--tg:#606060;
 --bg:light-dark(#FFFFFF,#141213);--panel:light-dark(#F4F3F3,#1C191A);--card:light-dark(#FFFFFF,#221F20);
 --ink:light-dark(#231F20,#F1EFEF);--mute:light-dark(#5F5B5C,#ABA7A8);--line:light-dark(#E3E1E1,#363233);--hl:light-dark(#FDEEEE,#2E1E20)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.scroll{overflow-x:auto}html{scroll-padding-top:16px;scroll-behavior:smooth}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:16px;scroll-behavior:smooth}
 h1,h2,h3{margin:0;font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.06;text-wrap:balance;font-weight:700}
-h1{font-size:clamp(32px,4vw,46px)}h2{font-size:clamp(24px,2.8vw,32px)}
+h1{font-size:clamp(32px,4.2vw,48px)}h2{font-size:clamp(26px,3vw,36px)}
 p{margin:0}ul{margin:0;padding:0;list-style:none}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:8px}
+a{color:inherit}
+.bh{display:flex;justify-content:space-between;align-items:end;gap:8px 32px;flex-wrap:wrap;margin-bottom:22px}
+.bh p{color:var(--mute);max-width:62ch}
 
-.top{background:#fff;color:var(--char);border-bottom:3px solid var(--red);padding:12px max(5vw,16px);display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
-.top .logo{height:50px;width:auto;display:block}
-.top .vr{width:1px;height:46px;background:#231F20}
-.top .award{height:58px;width:auto;display:block}
-.top .meta{margin-left:auto;text-align:right;font-size:14px;color:#5F5B5C;line-height:1.35}
-.top .meta b{display:block;color:var(--char);font-size:15.5px}
+/* header */
+.top{background:#fff;color:var(--char);border-bottom:1px solid #E3E1E1;padding:12px max(5vw,16px);display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap}
+.top .logo{height:48px;width:auto;display:block}
+.top .vr{width:1px;height:44px;background:#231F20}
+.top .award{height:56px;width:auto;display:block}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;white-space:nowrap;color:#3D393A}
+.nav a:hover{background:#F4F3F3;color:var(--red)}
+.notice{background:linear-gradient(90deg,var(--red),var(--red2));color:#fff;padding:12px max(5vw,16px);font-size:15.5px}
+.notice .wrap{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center}
+.notice b{font-weight:700}.notice a{font-weight:700;white-space:nowrap}
 
-.bh{display:flex;justify-content:space-between;align-items:end;gap:10px 32px;flex-wrap:wrap;margin-bottom:18px}
-.bh>p{color:var(--mute);max-width:60ch;font-size:15.5px}
-.name{font-weight:700;color:var(--red);font-size:15px;margin-bottom:8px}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-.srch{flex:1 1 300px;display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 13px;min-height:48px}
+/* finder */
+.fgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"ttl res" "s1 res" "s2 res";grid-template-rows:auto auto 1fr;gap:26px 48px}
+.ttl{grid-area:ttl}.s1{grid-area:s1}.s2{grid-area:s2}.res{grid-area:res;align-self:start}
+.name{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;margin-bottom:12px;color:var(--red)}
+.name .bn{font-family:"Hind Siliguri",sans-serif;color:var(--mute);font-size:15px}
+.lead{margin-top:12px;color:var(--mute);font-size:17px;max-width:58ch}
+.step{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:10px}
+.step b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--char);color:#fff;font-size:13px}
+:root[data-theme=dark] .step b{background:#fff;color:var(--char)}
+.seg{display:flex;flex-wrap:wrap;gap:10px}
+.seg button{flex:1 1 150px;display:flex;align-items:center;gap:11px;min-height:60px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:left}
+.seg button:hover{border-color:var(--grey)}
+.seg svg{flex:none}
+.seg b{display:block;line-height:1.2}.seg small{display:block;font-size:13.5px;color:var(--mute);line-height:1.3}
+.seg button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.seg button[aria-pressed=true] small{color:#FFE2E3}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px 22px}
+.gl{font-size:13.5px;font-weight:700;color:var(--mute);margin-bottom:7px}
+.cl{display:flex;flex-wrap:wrap;gap:7px}
+.chip{min-height:42px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px;text-align:left;line-height:1.25}
+.chip span{color:var(--mute)}
+.chip:hover{border-color:var(--grey)}
+.chip[aria-pressed=true]{background:var(--char);border-color:var(--char);color:#fff;font-weight:600}
+.chip[aria-pressed=true] span{color:#D0CCCD}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:#fff;color:var(--char)}
+:root[data-theme=dark] .chip[aria-pressed=true] span{color:#5F5B5C}
+
+/* answer card */
+.rc{background:var(--char);color:#fff;border-radius:20px;padding:clamp(20px,2.4vw,28px);box-shadow:0 30px 60px -30px rgba(35,31,32,.55);border:1px solid light-dark(transparent,#3A3536)}
+.rh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13.5px;color:#BDB9BA;font-weight:600}
+.ctag{padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff}
+.rp{margin-top:12px;font-size:clamp(22px,2.3vw,28px)}
+.ri{color:#BDB9BA}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:stretch;gap:8px;margin:18px 0 14px}
+.flow.one{grid-template-columns:minmax(0,1fr)}
+.box{background:rgba(255,255,255,.06);border-radius:14px;padding:13px 15px}
+.box small{display:block;font-size:13px;color:#BDB9BA;font-weight:600}
+.box .v{display:block;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:clamp(40px,5vw,60px);line-height:1.02;letter-spacing:-.01em;animation:pop .3s ease-out}
+.box .v.l{font-size:clamp(28px,3.2vw,38px);padding-top:6px}
+.box em{display:block;font-style:normal;font-size:14px;color:#DAD6D7;margin-top:4px}
+.arr{display:grid;place-items:center;color:var(--red)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tr{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#DAD6D7;margin-top:10px}
+.tag{flex:none;display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;background:rgba(255,255,255,.12);color:#fff}
+.t-ex{background:#fff;color:var(--char)}.t-chk{background:var(--red)}.t-na{background:none;border:1px solid #6F6A6B;color:#BDB9BA}
+.notes{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:7px;font-size:14.5px;color:#E6E3E3}
+.notes li{position:relative;padding-left:16px}
+.notes li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;background:var(--red)}
+.flags{display:grid;gap:6px;margin-top:12px}
+.flags a{display:block;text-decoration:none;font-size:14px;padding:9px 12px;border-radius:10px;border:1px solid rgba(232,37,44,.6);color:#FFD3D5}
+.flags a b{color:#fff}
+.cmp{margin-top:16px}.cmp>p{font-size:13px;color:#BDB9BA;font-weight:600;margin-bottom:7px}
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.cg button{border:1px solid rgba(255,255,255,.16);border-radius:11px;padding:9px 10px;text-align:left;min-height:60px}
+.cg small{display:block;font-size:12.5px;color:#BDB9BA;font-weight:600}
+.cg b{display:block;font-size:15px;line-height:1.25;margin-top:2px;overflow-wrap:anywhere}
+.cg button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.copy{margin-top:14px;width:100%;min-height:46px;border-radius:11px;background:var(--red);color:#fff;font-weight:700}
+
+/* callouts */
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.co{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.co h3{font-size:21px;margin-bottom:6px}
+.co p{color:var(--mute);font-size:15.5px}
+.co .k{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:34px;color:var(--red);line-height:1;margin-bottom:8px}
+
+/* matrix */
+.pan{background:var(--panel)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.srch{flex:1 1 280px;display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 13px;min-height:48px}
 .srch:focus-within{border-color:var(--ink)}
 .srch input{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;outline:0;min-height:44px}
-.hlg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--mute);font-weight:600}
-.hlg button{min-height:44px;padding:6px 13px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14.5px}
-.hlg button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.cats{display:flex;gap:7px;padding-bottom:2px;margin-bottom:14px}
-.cats button{flex:none;min-height:44px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14.5px;white-space:nowrap}
+.cats{display:flex;gap:7px;padding-bottom:2px}
+.cats button{flex:none;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14.5px;white-space:nowrap}
 .cats button[aria-pressed=true]{background:var(--char);border-color:var(--char);color:#fff}
 :root[data-theme=dark] .cats button[aria-pressed=true]{background:#fff;color:var(--char)}
-
 .tw{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
-th{background:var(--char);color:#fff;text-align:left;padding:13px 12px;font-size:14px;font-weight:700;vertical-align:bottom}
+th{background:var(--char);color:#fff;text-align:left;padding:12px;font-size:14px;font-weight:700;vertical-align:bottom}
 :root[data-theme=dark] th{background:#2E2A2B}
-td{padding:12px;border-top:1px solid var(--line);vertical-align:top}
+td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
 td .m{display:block;color:var(--mute);font-size:13.5px}
 td b{font-weight:700}
-.rowbtn{text-align:left;font-weight:700;line-height:1.3;display:block}
-.rowbtn:hover .pn{color:var(--red)}
-.rowbtn .in{display:block;font-weight:500;color:var(--mute)}
-.rowbtn .tg{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:600;color:var(--red)}
+.rowbtn{text-align:left;font-weight:700;line-height:1.3}.rowbtn:hover{color:var(--red)}
+.rowbtn span{display:block;font-weight:500;color:var(--mute)}
 tr.g td{background:var(--panel);font-weight:700;font-size:13.5px;padding:8px 12px}
-tr.det td{background:var(--panel);border-top:0;padding:4px 12px 14px}
-.det ul{display:grid;gap:5px;font-size:14.5px;max-width:110ch}
-.det li{position:relative;padding-left:15px}
-.det li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;background:var(--red)}
 .sec{white-space:nowrap;color:var(--mute)}
 body[data-sel=ind] .c-ind,body[data-sel=co] .c-co,body[data-sel=fu] .c-fu{background:var(--hl)}
 body[data-sel=ind] th.c-ind,body[data-sel=co] th.c-co,body[data-sel=fu] th.c-fu{background:var(--red)}
-.oi{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin:4px 3px 0 0;border-radius:10px;background:var(--red);color:#fff;font-size:12px;font-weight:700;text-decoration:none;font-style:normal}
-.rowbtn .oi{margin:0 0 0 4px;vertical-align:2px}
+.oi{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:4px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;font-weight:700;text-decoration:none;vertical-align:1px}
 .empty{padding:30px;text-align:center;color:var(--mute)}
-.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 24px;margin-top:14px;font-size:14.5px;color:var(--mute)}
-.key b{color:var(--ink)}
 
-.pan{background:var(--panel)}
-.ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:10px}
-.ol li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:3px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+/* examples */
+.tabs{display:flex;gap:7px;margin-bottom:14px}
+.tabs button{flex:none;min-height:44px;padding:8px 15px;border-radius:10px;border:1px solid var(--line);font-weight:600;white-space:nowrap;background:var(--card)}
+.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.ex .d{color:var(--mute);margin-bottom:12px}
+.ex td:not(:first-child),.ex th:not(:first-child){text-align:right;white-space:nowrap}
+.ex tr:last-child td{font-weight:700}
+.ex .n{margin-top:12px;padding:12px 15px;border-left:3px solid var(--red);background:var(--panel);font-size:15.5px}
+
+/* open items */
+.ol{display:grid;gap:10px;counter-reset:x}
+.ol li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
 .ol li.closed{opacity:.8}.ol li.closed .num{background:var(--grey)!important}.ol li.closed h3{color:var(--mute)}
 .ol li:target{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
-.ol .num{grid-row:span 3;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-family:"Barlow Semi Condensed",sans-serif;font-size:18px}
-.ol li:nth-child(n+5) .num{background:var(--char)}
-:root[data-theme=dark] .ol li:nth-child(n+5) .num{background:#555}
-.ol h3{font-size:18px}
-.ol p{font-size:14.5px;color:var(--mute)}.ol p b{color:var(--ink)}
-.ol .used{font-size:13.5px;color:var(--red);font-weight:600}
+.ol .num{grid-row:span 3;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--char);color:#fff;font-weight:700;font-family:"Barlow Semi Condensed",sans-serif;font-size:19px}
+.ol li:nth-child(-n+4) .num{background:var(--red)}
+.ol h3{font-size:19px}
+.ol p{font-size:15px;color:var(--mute)}.ol p b{color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:18px}
+
+/* guide */
+.q4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-bottom:22px}
+.q4 .k{color:var(--red)}
+.gls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 26px;margin:0}
+.gls div{padding:12px 0;border-top:1px solid var(--line)}
+.gls dt{font-weight:700}.gls dd{margin:3px 0 0;color:var(--mute);font-size:15.5px}
+details{margin-top:24px;border:1px solid var(--line);border-radius:14px;padding:4px 18px;background:var(--card)}
+summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}
+.src li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.src li span{color:var(--mute)}
+
+/* rates */
+.rgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.fld span{display:block;font-size:13.5px;font-weight:600;color:var(--mute);margin-bottom:5px}
+.fld input,.fld select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;padding:0 12px}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;grid-column:1/-1;min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--red);flex:none}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--panel);border-radius:12px;padding:12px 14px}
+.kpi small{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.kpi b{display:block;font-family:"Barlow Semi Condensed",sans-serif;font-size:clamp(22px,2.6vw,30px);line-height:1.15;white-space:nowrap}
+.kpi em{display:block;font-style:normal;font-size:12.5px;color:var(--mute)}
+.kpi.hi b{color:var(--red)}
+.slab td:nth-child(n+2),.slab th:nth-child(n+2),.corp td:nth-child(n+2),.corp th:nth-child(n+2){text-align:right;white-space:nowrap}
+.slab tr.on td{background:var(--hl);font-weight:700}
+.co .fine{font-size:14px;margin-top:10px}
+.est{margin-top:14px;padding:14px;border-radius:14px;background:rgba(255,255,255,.06)}
+.eh{font-weight:700;margin-bottom:8px;font-size:15px}
+.ef{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.ef label>span{display:block;font-size:12.5px;color:#BDB9BA;font-weight:600;margin-bottom:4px}
+.ef input:not([type=checkbox]),.ef select{width:100%;min-height:44px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:#2E2A2B;color:#fff;font:inherit;font-size:16px;padding:0 10px}
+.ef .chk{color:#DAD6D7;font-size:14.5px;min-height:40px}
+.eo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.eo small{display:block;font-size:12px;color:#BDB9BA;line-height:1.25}
+.eo b{display:block;font-size:17px;white-space:nowrap}
 
 footer{background:var(--tg);color:#EDEDED;font-size:14.5px}
-footer .wrap{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,.7fr);gap:18px 32px;align-items:center}
-footer img{width:110px;height:110px;display:block;border-radius:10px}
+footer .wrap{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,.7fr);gap:20px 32px;align-items:center}
+footer img{width:120px;height:120px;display:block;border-radius:10px}
 footer b{color:#fff}
 
-@media(max-width:900px){footer .wrap{grid-template-columns:90px minmax(0,1fr)}footer img{width:90px;height:90px}footer .wrap>p:last-child{grid-column:1/-1}}
-@media(max-width:720px){.top .award,.top .vr{display:none}.top .meta{margin-left:0;text-align:left;width:100%}}
-@media(max-width:600px){.top .logo{height:40px}
-table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.6em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mute)}.stack td:empty{display:none}.stack tr.g,.stack tr.det{padding:0}.stack tr.g td,.stack tr.det td,.stack td.first{padding-inline-start:12px}.stack tr.det td{padding-bottom:12px}.stack td.first::before{display:none}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"ttl" "s1" "res" "s2";grid-template-rows:auto}.res{position:static}footer .wrap{grid-template-columns:96px minmax(0,1fr)}footer img{width:96px;height:96px}footer .wrap>p:last-child{grid-column:1/-1}}
+@media(max-width:720px){.top .award,.top .vr{display:none}}
+@media(max-width:600px){.eo{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis .kpi:first-child{grid-column:1/-1}.top .logo{height:38px}.nav{margin-left:0;width:100%}.seg button{flex-basis:100%;min-height:54px}.cg b{font-size:14px}
+.flow{grid-template-columns:minmax(0,1fr)}.arr{transform:rotate(90deg);height:24px}
+table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.6em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mute)}.stack td:empty{display:none}.stack tr.g{padding:0}.stack tr.g td{padding:8px 12px}.stack td.first{padding-inline-start:12px}.stack td.first::before{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body data-sel="ind">
 
@@ -104,34 +210,108 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
   <img class="logo" src="logo.png" alt="UCB Investment Limited" width="609" height="144">
   <span class="vr" aria-hidden="true"></span>
   <img class="award" src="award.png" alt="Globally recognised: Best Investment Bank" width="235" height="200">
-  <p class="meta"><b>Investment Income Tax Matrix</b>As at 30 November 2026 · Finance Act 2026</p>
+  <nav class="nav scroll" aria-label="Sections"><a href="#finder">Finder</a><a href="#rates">Rates</a><a href="#matrix">Matrix</a><a href="#examples">Examples</a><a href="#open">Open items</a><a href="#guide">How to read</a><a href="matrix/">Master matrix page</a></nav>
 </header>
+<div class="notice"><div class="wrap"><p><b>Finance Act 2026:</b> apart from dividends, investment withholding is no longer final. It is creditable, and excess is refundable.</p><a href="#open">Check the open items before quoting a client →</a></div></div>
 
 <main>
-<section class="band" id="matrix">
+<section class="band" id="finder" aria-label="Tax finder">
+  <div class="wrap fgrid">
+    <div class="ttl">
+      <p class="name">TaxCompass <span class="bn">কর কম্পাস</span></p>
+      <h1>Investment income tax, holder by holder</h1>
+      <p class="lead">Pick who holds the investment and what it is. You get the four answers that matter: what's deducted at source, whether that settles it, the rate the income finally bears, and any uplift.</p>
+    </div>
+    <div class="s1"><p class="step"><b>1</b>Who holds it?</p><div class="seg" id="hold" role="group" aria-label="Holder"></div></div>
+    <div class="s2"><p class="step"><b>2</b>Which instrument?</p><div class="groups" id="chips"></div></div>
+    <aside class="res" id="res" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-label="Key rules">
+  <div class="wrap three">
+    <div class="co"><p class="k">Creditable</p><h3>Almost nothing is final now</h3><p>The Finance Act 2026 cut the s.163 final-tax list to ss.138 and 139. Investment withholding is an advance, credited on assessment. Dividends are the exception: flat and final, 15% for individuals and 20% for companies.</p></div>
+    <div class="co"><p class="k">+50% · +50%</p><h3>Two uplifts on every withholding rate</h3><p>No proof of return submission (PSR) adds 50% to the rate. Payment in cash rather than through a bank adds another 50% (s.142). A TIN alone is not enough.</p></div>
+    <div class="co"><p class="k">s.78 rebate</p><h3>Government securities carry a rebate</h3><p>T-bills, T-bonds and Sukuk are eligible for the investment rebate within the government-securities cap. FDs and MTDRs are not; DPS or MSS is, up to Tk 1,20,000.</p></div>
+  </div>
+</section>
+
+<section class="band pan" id="rates">
   <div class="wrap">
-    <div class="bh">
-      <div><p class="name">TaxCompass</p><h1>The master matrix</h1></div>
-      <p>"10% at source → slab" means 10% is deducted and the income finally bears the holder's own rate; the gap is paid with the return or refunded. Tap an instrument for its notes. Red numbers are open items, explained below the table.</p>
-    </div>
-    <div class="tools">
-      <label class="srch"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search: dividend, T-bond, Sukuk, s.106…" aria-label="Search the matrix" autocomplete="off"></label>
-      <div class="hlg" id="hlg" role="group" aria-label="Highlight a holder column"></div>
-    </div>
-    <div class="cats scroll" id="cats" role="group" aria-label="Category"></div>
-    <div class="tw"><table class="stack" id="tbl"></table></div>
-    <div class="key">
-      <p><b>Final:</b> the deduction settles the tax. Dividends are flat and final: 15% for individuals, 20% for companies. <b>Creditable:</b> an advance, credited when the return is filed and refunded if it is more than the tax due.</p>
-      <p><b>Uplift (s.142):</b> without proof of a filed return (PSR), 50% more is deducted, so 10% becomes 15%. A TIN alone is not enough. Cash payments add another 50%.</p>
-      <p><b>Holder's rate:</b> individual slab 0% to 30%; companies 27.5% for most (25% if all transactions go through banks); approved PF / GF 15%.</p>
+    <div class="bh"><h2>Slab and corporate rates</h2><p>Finance Act 2026 rates for income earned July 2025 to June 2027 (AY 2026-27 and 2027-28). The slab band you get here carries into the finder.</p></div>
+    <div class="rgrid">
+      <div class="co">
+        <h3>Individual slab calculator</h3>
+        <div class="fields">
+          <label class="fld"><span>Total taxable income (Tk)</span><input id="inc" type="text" inputmode="numeric" value="20,00,000" autocomplete="off"></label>
+          <label class="fld"><span>Taxpayer</span><select id="cat"></select></label>
+          <label class="chk"><input type="checkbox" id="par"> Parent or guardian of a person with disability (+Tk 50,000)</label>
+        </div>
+        <div class="kpis" id="kpis"></div>
+        <div class="tw"><table class="slab" id="slab"></table></div>
+        <p class="fine">Before the s.78 investment rebate and tax credits. Once income passes the threshold, minimum tax is Tk 5,000 (Tk 1,000 for a new taxpayer). From AY 2028-29 the general threshold rises to Tk 4.5 lakh (Tk 5 lakh in AY 2030-31), and income above Tk 3 crore is taxed at 35%.</p>
+        <p class="fine">Special-category thresholds are PwC's enacted figures (reviewed 31 July 2026). Some commentaries still carry the proposed ones, such as Tk 4.25 lakh for women and seniors, so confirm before quoting.</p>
+      </div>
+      <div class="co">
+        <h3>Corporate rates</h3>
+        <div class="tw"><table class="corp" id="corp"></table></div>
+        <p class="fine">Fixed for AY 2026-27 to AY 2030-31. Merchant banks have had no separate rate since 2025 and are reported at 27.5%. An approved PF or gratuity fund pays 15%, or 30% if its banking-channel condition fails.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band pan" id="open">
+<section class="band" id="matrix">
   <div class="wrap">
-    <div class="bh"><h2>Open items behind the numbers</h2><p>Confirm with Tax before quoting any cell that carries a number. Items 1 to 4 (red) affect figures we would quote; the rest affect how we describe the treatment. Item 7 is closed.</p></div>
+    <div class="bh"><h2>The master matrix</h2><p>"10% at source → slab" means 10% is deducted, and the income finally bears the holder's own rate. The gap is paid with the return or refunded. Tap an instrument for the detail.</p></div>
+    <div class="tools">
+      <label class="srch"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search: dividend, T-bond, Sukuk, s.106…" aria-label="Search the matrix" autocomplete="off"></label>
+    </div>
+    <div class="cats scroll" id="cats" role="group" aria-label="Category"></div>
+    <div class="tw" style="margin-top:12px"><table class="stack" id="tbl"></table></div>
+  </div>
+</section>
+
+<section class="band pan" id="examples">
+  <div class="wrap">
+    <div class="bh"><h2>Worked examples</h2><p>The same money, three holders. The individual is in the 25% band; the company is non-listed at 27.5%.</p></div>
+    <div class="tabs scroll" id="tabs" role="tablist"></div>
+    <div class="ex" id="ex" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="band" id="open">
+  <div class="wrap">
+    <div class="bh"><h2>Open items: confirm before client use</h2><p>In the order to raise with Tax. Items 1 to 4 (red) affect numbers we would quote; the rest affect how we describe the treatment.</p></div>
     <ul class="ol" id="ol"></ul>
+    <div class="two">
+      <div class="co"><h3>Two corrections to earlier advice</h3><p>1. The capital gain on a government security is <b>exempt</b> for an individual, not taxed at slab or 15%.<br>2. The Tk 50,000 listed-dividend exemption <b>no longer applies</b>: 15% is deducted from the first taka (updated 30 Nov 2026).<br>Anything already sent to a client on either point needs correcting.</p></div>
+      <div class="co"><h3>To confirm: UCBIL's own rate</h3><p>Merchant banks lost their separate 37.5% rate in 2025 and now fall under the general company rates. A non-listed merchant bank pays 27.5%, or 25% if all transactions go through banks; UNB reported 27.5% for merchant banks in June 2026. Confirm UCBIL's position with Tax: it affects every internal paper that nets a tax charge.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band pan" id="guide">
+  <div class="wrap">
+    <div class="bh"><h2>How to read it</h2><p>Every cell answers four separate questions. Collapsing them into one percentage is where most tax tables go wrong.</p></div>
+    <div class="q4">
+      <div class="co"><p class="k">1</p><h3>Rate at source</h3><p>The withholding rate set by the section for the instrument: what the payer takes before the money reaches the client.</p></div>
+      <div class="co"><p class="k">2</p><h3>Settled or instalment?</h3><p><b>Final</b> discharges the tax. <b>Minimum tax</b> is a floor, with no refund. <b>Creditable</b> is an advance, refundable if it exceeds the liability.</p></div>
+      <div class="co"><p class="k">3</p><h3>Rate the income bears</h3><p>If not final, the holder's own rate: individual slab, corporate rate, or the approved fund's 15%. On a high-rate holder this can be several times the withholding.</p></div>
+      <div class="co"><p class="k">4</p><h3>Any uplift?</h3><p>+50% without proof of return submission, and another +50% for a payment in cash (s.142). A client with a TIN but no filed return still gets the uplift.</p></div>
+    </div>
+    <dl class="gls">
+      <div><dt>PSR</dt><dd>Proof of return submission: evidence a return was actually filed. It, not a TIN, gets the lower rate.</dd></div>
+      <div><dt>Slab</dt><dd>0% up to Tk 4 lakh (general taxpayer), then 10%, 15%, 20%, 25% and 30%. Work out a client's band in the slab calculator.</dd></div>
+      <div><dt>Corporate rate</dt><dd>27.5% for most companies, 25% if all transactions go through banks; 37.5% to 40% for banks and insurers. A company withheld at 20% owes the balance.</dd></div>
+      <div><dt>Approved fund rate</dt><dd>15% for recognised PF, approved gratuity, superannuation and pension funds (SRO 333/2023); 30% if the banking-channel condition fails.</dd></div>
+      <div><dt>Tk 50 lakh shelter</dt><dd>An individual's first Tk 50 lakh of listed-share and fund-unit gains each year is exempt. Not for companies, funds, sponsors or directors.</dd></div>
+      <div><dt>Recognition</dt><dd>In a recognised fund contributions grow tax-free and the balance leaves exempt. In an unrecognised one, both are taxed.</dd></div>
+    </dl>
+    <details>
+      <summary>Sources (ages as at 30 November 2026)</summary>
+      <ul class="src" id="src"></ul>
+    </details>
   </div>
 </section>
 </main>
@@ -139,7 +319,7 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
 <footer class="band">
   <div class="wrap">
     <img src="tick.jpg" alt="UCB Investment: Years of Excellence" width="480" height="480">
-    <p><b>For internal reference, not tax advice.</b> Prepared from the Investment Income Tax Matrix of 30 November 2026, under the Income Tax Act 2023 as amended by the Finance Act 2026. Rates change; confirm client-specific cases and every open item with Tax before quoting.</p>
+    <p><b>For internal reference, not tax advice.</b> TaxCompass presents the Investment Income Tax Matrix prepared by Shah on 30 November 2026, under the Income Tax Act 2023 as amended by the Finance Act 2026. Rates change; confirm client-specific cases and every open item with Tax before quoting.</p>
     <p><b>UCB Investment Limited</b><br>portfolio@ucbil.com.bd<br>01324111100</p>
   </div>
 </footer>
@@ -194,37 +374,125 @@ const D=[
  {id:'rpf',cat:'pf',p:'Recognised PF',i:'Balance paid to the member',sec:'6th Sch Pt 1',ind:{v:'Exempt',vx:"After five years' continuous service",t:'ex'},co:NA,fu:NA,notes:['Also exempt if service ended earlier through ill health, business contraction or another cause beyond the employee\'s control.',"Unrecognised PF: the balance less the employee's own contribution is taxable as salary."]},
  {id:'grat',cat:'pf',p:'Approved gratuity fund',i:'Gratuity paid to the employee',sec:'6th Sch Pt 1',ind:{v:'Exempt',vx:'Up to Tk 2.5 crore',t:'ex'},co:NA,fu:NA,notes:['Approved PF receipts and government pension receipts are also exempt up to Tk 2.5 crore.']}
 ];
+const EX=[
+ {t:'BGTB coupon',d:'10-year BGTB at an 11% coupon: Tk 1,10,000 of coupon on Tk 10,00,000.',c:['Individual (25%)','Company (27.5%)','Approved PF / GF (15%)'],r:[['Withheld at source, s.106 at 10%','11,000','11,000','11,000'],["Tax at the holder's own rate",'27,500','30,250','16,500'],['Balance payable with the return','16,500','19,250','5,500'],['Coupon kept after tax','82,500','79,750','93,500'],['Effective yield on Tk 10 lakh','8.25%','7.98%','9.35%']]},
+ {t:'Shariah MTDR',d:'MTDR at 9.5%: Tk 95,000 of profit on Tk 10,00,000.',c:['Individual (25%)','Company (27.5%)','Approved PF / GF (15%)'],r:[['Withheld at source, s.102','9,500 (10%)','19,000 (20%)','19,000 (20%)'],["Tax at the holder's own rate",'23,750','26,125','14,250'],['Settlement with the return','14,250 payable','7,125 payable','4,750 refundable'],['Profit kept after tax','71,250','68,875','80,750'],['Effective yield on Tk 10 lakh','7.13%','6.89%','8.08%']],n:'The fund is the only holder routinely over-withheld: the bank treats it as a trust at 20% while its own rate is 15%.'},
+ {t:'PSR uplift',d:'The same MTDR for an individual in the 25% band who has a TIN but has not filed a return.',c:['With PSR','Without PSR'],r:[['Withheld at source','9,500','14,250'],['Tax at 25% slab','23,750','23,750'],['Settlement','14,250 payable','9,500 payable'],['Kept after tax','71,250','71,250']],n:'The final tax is identical. Because the deduction is creditable, the uplift takes cash now and gives it back on assessment. Under the old minimum-tax treatment the extra Tk 4,750 was lost. Confirm with Tax before using this in client documents.'},
+ {t:'Capital gain',d:'Tk 60,000 realised on an early sale.',c:['Individual','Company','Approved PF / GF'],r:[['Treasury bond','Exempt: keeps 60,000','15%: keeps 51,000','15%: keeps 51,000'],['Listed share, within the Tk 50 lakh shelter','Exempt: keeps 60,000','15%: keeps 51,000','15%: keeps 51,000'],['Listed share, already past Tk 50 lakh this year','15%: keeps 51,000','15%: keeps 51,000','15%: keeps 51,000'],['Unlisted share held three years','Slab at 25%: keeps 45,000','15%: keeps 51,000','15%: keeps 51,000']],n:'Past the shelter, an individual lands where a company does. On unlisted shares held five years or less, the individual is worse off than a company: the only such row in the matrix.'}];
+const SRC=[['PwC Worldwide Tax Summaries: individual and corporate rates','Reviewed 31 Jul 2026: slabs, thresholds, corporate rates'],['UNB, Observer and Dhaka Tribune on the Finance Bill 2026 as passed','29–30 Jun 2026: Tk 4 lakh threshold'],['KPMG: Finance Ordinance 2025 and Finance Bill 2026 salient features','Minimum tax Tk 5,000; no separate merchant bank rate'],['Income Tax Act 2023: ss.57, 102, 104–107, 117, 119, 134, 142, 163; Sixth Schedule Pts 1 and 3; Seventh Schedule ¶1','Primary'],['Finance Act 2026 (Act 96 of 2026)','Primary: s.163 amendment, 5% on personal precious metals'],['Withholding Tax Rules 2026','Primary: replaced the 2024 Rules from 1 July 2026'],['SRO No. 333-AIN/Income Tax-20/2023, 6 Dec 2023','Primary: 15% fund rate, 30% on breach'],['Finance Act FY2007-08','Primary: zero-coupon exemption'],['rakibhassan.eu: TDS rates with Finance Act 2026 changes','8 days old'],['bdadvocacy.com: How specific incomes are taxed in Bangladesh 2026','15 days'],['trw.co: Withholding tax in Bangladesh 2026; PF, gratuity and pension guide','40 days'],['justicecornerbd.com: Capital gains tax 2026-27','50 days'],['mypihr.com: Provident fund in Bangladesh','65 days'],['PwC Worldwide Tax Summaries: Bangladesh','121–122 days'],['ekushwml.com: Sukuk in Bangladesh','142 days'],['taxpertbd.com: TDS charts FY2025-26 and FY2026-27','148 days'],['tbsnews.net: zero-coupon income to remain tax-free; aeenx.com employer withholding guide','153 days'],['bdnews24.com and The Business Standard, June 2026 (superseded)','~169 days'],['buildbd.org: TDS issue brief, October 2025','372 days'],['Bank Asia ITL 2023 booklet; ICAB Tax Planning and Compliance Manual','Pre-date the Finance Act 2026']];
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const st={sel:'ind',cat:'all',q:'',open:new Set()};
+const st={h:'ind',row:'tbond',cat:'all',q:'',ex:0};
+Object.assign(st,{band:25,corp:2,bt:false,amt:100000,inc:2000000,cat:'gen',par:false});
+const fmt=n=>Math.round(n).toLocaleString('en-IN');
+const num=v=>+String(v).replace(/[^\d.]/g,'')||0;
+const corpRate=()=>{const c=CORP[st.corp];return st.bt&&c[2]?c[2]:c[1]};
+const holderRate=c=>c.b==='fin'?num(c.s):c.b==='slab'?st.band:c.b==='corp'?corpRate():c.b==='fund'?15:null;
+try{const v=localStorage.getItem('tc-h');if(H.some(x=>x.k===v))st.h=v}catch(e){}
 const bear=c=>c.b?BEAR[c.b][0]:'Not stated';
+const mini=c=>c.s&&c.t==='fin'?`${c.s} final`:c.s?`${c.s} → ${c.b?(c.b==='slab'?'slab':c.b==='corp'?'corp. rate':'15%'):'n/s'}`:c.v;
 const oi=n=>`<a class="oi" href="#oi-${n}" aria-label="Open item ${n}">${n}</a>`;
-const cell=c=>(c.s&&c.t==='fin'?`<b>${c.s}</b> flat, final${c.sx?`<span class="m">${c.sx}</span>`:''}<span class="m">Deducted at source; nothing more to pay</span>`:c.s?`<b>${c.s}</b> at source${c.sx?`<span class="m">${c.sx}</span>`:''}<span class="m">${c.t==='cr'?'creditable → ':'→ '}${c.b?bear(c).toLowerCase():'not stated'}</span>`
-  :`<b>${c.v}</b>${c.pre?`<span class="m">${c.pre}</span>`:''}${c.vx?`<span class="m">${c.vx}</span>`:''}`)+(c.n?`<span class="m">${c.n}</span>`:'')+((c.o||[]).length?`<span class="m">${c.o.map(oi).join('')}</span>`:'');
-const hlg=()=>{$('#hlg').innerHTML='Highlight:'+H.map(x=>`<button type="button" data-sel="${x.k}" aria-pressed="${st.sel===x.k}">${x.l}</button>`).join('')};
+
+const seg=()=>{$('#hold').innerHTML=H.map(x=>`<button type="button" data-h="${x.k}" aria-pressed="${st.h===x.k}">${IC[x.k]}<span><b>${x.l}</b><small>${x.d}</small></span></button>`).join('')};
+const chips=()=>{$('#chips').innerHTML=Object.keys(CAT).map(c=>`<div><p class="gl">${CAT[c]}</p><div class="cl">${D.filter(r=>r.cat===c).map(r=>`<button type="button" class="chip" data-row="${r.id}" aria-pressed="${st.row===r.id}">${r.p.replace(/ \(.*\)/,'').replace(/, .*$/,'')} <span>· ${r.i}</span></button>`).join('')}</div></div>`).join('')};
+
+const res=()=>{
+  const r=D.find(x=>x.id===st.row),c=r[st.h],h=H.find(x=>x.k===st.h),tg=c.t&&TAG[c.t];
+  const opens=[...(r.o||[]),...(c.o||[])].filter((n,i,a)=>a.indexOf(n)===i).sort((a,b)=>a-b);
+  const arrow='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const flow=c.s&&c.t==='fin'?`<div class="flow one"><div class="box"><small>Flat, final tax</small><span class="v">${c.s}</span><em>${c.sx?c.sx+'. ':''}Deducted at source; settles the tax</em></div></div>`
+   :c.s?`<div class="flow"><div class="box"><small>Deducted at source</small><span class="v">${c.s}</span>${c.sx?`<em>${c.sx}</em>`:''}</div><div class="arr">${arrow}</div><div class="box"><small>Income finally bears</small>${c.b?'<span class="v" id="bv"></span><em id="bs"></em>':'<span class="v l">Not stated</span><em>Not stated in the matrix</em>'}</div></div>`
+   :`<div class="flow one"><div class="box"><small>${c.pre||'Tax'}</small><span class="v${c.v.length>5?' l':''}">${c.v}</span>${c.vx?`<em>${c.vx}</em>`:''}</div></div>`;
+  $('#res').innerHTML=`<div class="rc">
+    <div class="rh"><span class="ctag">${CAT[r.cat]}</span><span>${r.sec} · for ${h.w}</span></div>
+    <h3 class="rp">${r.p}</h3><p class="ri">${r.i}</p>${flow}
+    ${tg?`<p class="tr"><span class="tag t-${c.t}">${tg[0]}</span><span>${tg[1]}</span></p>`:''}
+    ${c.s?`<p class="tr"><span class="tag">Uplift</span><span>${UPL}</span></p>`:''}
+    ${c.n?`<p class="tr"><span class="tag">Note</span><span>${c.n}</span></p>`:''}
+    ${r.notes?`<ul class="notes">${r.notes.map(n=>`<li>${n}</li>`).join('')}</ul>`:''}
+    ${opens.length?`<div class="flags">${opens.map(n=>`<a href="#oi-${n}"><b>Open item ${n}:</b> ${OPEN[n-1][0]}</a>`).join('')}</div>`:''}
+    ${c.s&&c.b?`<div class="est"><p class="eh">Work it out</p><div class="ef">
+      <label><span>Income from this instrument (Tk)</span><input id="amt" type="text" inputmode="numeric" value="${fmt(st.amt)}" autocomplete="off"></label>
+      ${c.b==='slab'?`<label><span>Client's slab band</span><select id="band">${[0,10,15,20,25,30].map(b=>`<option value="${b}"${b===st.band?' selected':''}>${b}% · income ${BANDL[b]}</option>`).join('')}</select></label>`
+       :c.b==='corp'?`<label><span>Company type</span><select id="corpSel">${CORP.map((x,i)=>`<option value="${i}"${i===st.corp?' selected':''}>${x[0]} · ${x[1]}%</option>`).join('')}</select></label><label class="chk"><input type="checkbox" id="bt"${st.bt?' checked':''}> All transactions through banks (reduced rate)</label>`
+       :c.b==='fin'?`<label><span>Tax rate</span><input value="${c.s} flat, final" disabled></label>`:'<label><span>Fund rate</span><input value="15% (SRO 333/2023)" disabled></label>'}
+    </div><div class="eo" id="eo"></div></div>`:''}
+    <div class="cmp"><p>Same instrument, other holders</p><div class="cg">${H.map(x=>`<button type="button" data-h="${x.k}" aria-pressed="${st.h===x.k}"><small>${x.l}</small><b>${mini(r[x.k])}</b></button>`).join('')}</div></div>
+    <button type="button" class="copy" id="copy">Copy this answer</button></div>`;
+  syncEst();
+};
+const syncEst=()=>{
+  const r=D.find(x=>x.id===st.row),c=r[st.h];
+  if(!(c.s&&c.b)||!$('#eo'))return;
+  const rate=holderRate(c),w=num(c.s),a=st.amt,wh=a*w/100,tx=a*rate/100,bal=tx-wh,cr=CORP[st.corp];
+  if($('#bv')){$('#bv').textContent=rate+'%';
+  $('#bs').textContent=c.b==='slab'?"Client's slab band":c.b==='corp'?cr[0]+(st.bt&&cr[2]?', bank condition met':''):'Approved fund rate';}
+  const bd=$('#band');if(bd)bd.value=String(st.band);
+  $('#eo').innerHTML=`<div><small>Withheld at ${c.s}</small><b>${fmt(wh)}</b></div><div><small>Tax at ${rate}%</small><b>${fmt(tx)}</b></div><div><small>${c.t==='fin'?'Further tax (final)':bal>=0?'Payable with return':'Refundable'}</small><b>${fmt(Math.abs(bal))}</b></div><div><small>Kept after tax</small><b>${fmt(a-tx)}</b></div>`;
+};
+const slabRows=(inc,thr)=>{const rows=[{l:`First Tk ${fmt(thr)}`,r:0,a:Math.min(inc,thr)}];let lo=thr;for(const [w,r] of SLABS){rows.push({l:w===Infinity?'Rest of income':`Next Tk ${fmt(w)}`,r,a:Math.max(0,Math.min(inc,lo+w)-lo)});lo+=w}rows.forEach(x=>x.t=x.a*x.r/100);return rows};
+const calc=()=>{
+  const thr=THR[st.cat][1]+(st.par?50000:0),rows=slabRows(st.inc,thr);
+  let tot=rows.reduce((t,x)=>t+x.t,0),minA=false;
+  if(st.inc>thr&&tot<5000){tot=5000;minA=true}
+  const on=[...rows].reverse().find(x=>x.a>0),marg=on?on.r:0;
+  st.band=marg;
+  $('#kpis').innerHTML=`<div class="kpi"><small>Total tax</small><b>Tk ${fmt(tot)}</b>${minA?'<em>Minimum tax applies</em>':''}</div><div class="kpi hi"><small>Slab band</small><b>${marg}%</b><em>Carried into the finder</em></div><div class="kpi"><small>Effective rate</small><b>${st.inc?(tot/st.inc*100).toFixed(1):'0.0'}%</b></div>`;
+  $('#slab').innerHTML=`<thead><tr><th>Slab</th><th>Rate</th><th>Income in slab</th><th>Tax</th></tr></thead><tbody>${rows.map(x=>`<tr class="${x===on?'on':''}"><td>${x.l}</td><td>${x.r}%</td><td>${fmt(x.a)}</td><td>${fmt(x.t)}</td></tr>`).join('')}</tbody>`;
+  syncEst();
+};
+$('#cat').innerHTML=Object.entries(THR).map(([k,v])=>`<option value="${k}">${v[0]} · Tk ${fmt(v[1])} tax-free</option>`).join('');
+$('#corp').innerHTML=`<thead><tr><th>Company type</th><th>Rate</th><th>All via banks</th></tr></thead><tbody>${CORP.map(x=>`<tr><td>${x[0]}${x[3]?`<span class="m">${x[3]}</span>`:''}</td><td><b>${x[1]}%</b></td><td>${x[2]?x[2]+'%':'—'}</td></tr>`).join('')}</tbody>`;
+
 const cats=()=>{$('#cats').innerHTML=[['all','All'],...Object.entries(CAT)].map(([k,l])=>`<button type="button" data-cat="${k}" aria-pressed="${st.cat===k}">${l}</button>`).join('')};
+const cell=c=>(c.s&&c.t==='fin'?`<b>${c.s}</b> flat, final${c.sx?`<span class="m">${c.sx}</span>`:''}<span class="m">Deducted at source; nothing more to pay</span>`:c.s?`<b>${c.s}</b> at source${c.sx?`<span class="m">${c.sx}</span>`:''}<span class="m">${c.t==='cr'?'creditable → ':'→ '}${c.b?bear(c).toLowerCase():'not stated'}</span>`
+  :`<b>${c.v}</b>${c.pre?`<span class="m">${c.pre}</span>`:''}${c.vx?`<span class="m">${c.vx}</span>`:''}`)+(c.n?`<span class="m">${c.n}</span>`:'')+(c.o||[]).map(oi).join('');
 const table=()=>{
   const q=st.q.trim().toLowerCase();
   const list=D.filter(r=>(st.cat==='all'||r.cat===st.cat)&&(!q||[r.p,r.i,r.sec,CAT[r.cat],...(r.notes||[])].join(' ').toLowerCase().includes(q)));
   const head=`<thead><tr><th>Instrument</th><th class="c-ind">Individual</th><th class="c-co">Company</th><th class="c-fu">Approved PF / GF</th><th>Section</th></tr></thead>`;
-  const body=list.length?Object.keys(CAT).filter(k=>list.some(r=>r.cat===k)).map(k=>`<tr class="g"><td colspan="5" data-l="">${CAT[k]}</td></tr>`+list.filter(r=>r.cat===k).map(r=>{const op=st.open.has(r.id);return `<tr>
-    <td class="first" data-l=""><button type="button" class="rowbtn" data-row="${r.id}" aria-expanded="${op}"><span class="pn">${r.p}</span>${(r.o||[]).map(oi).join('')}<span class="in">${r.i}</span><span class="tg">${op?'Hide notes':'Notes'}</span></button></td>
-    <td class="c-ind">${cell(r.ind)}</td><td class="c-co">${cell(r.co)}</td><td class="c-fu">${cell(r.fu)}</td><td class="sec">${r.sec}</td></tr>`+(op&&r.notes?`<tr class="det"><td colspan="5" data-l=""><ul>${r.notes.map(n=>`<li>${n}</li>`).join('')}</ul></td></tr>`:'')}).join('')).join('')
+  const body=list.length?Object.keys(CAT).filter(k=>list.some(r=>r.cat===k)).map(k=>`<tr class="g"><td colspan="5" data-l="">${CAT[k]}</td></tr>`+list.filter(r=>r.cat===k).map(r=>`<tr>
+    <td class="first" data-l=""><button type="button" class="rowbtn" data-open="${r.id}">${r.p}${(r.o||[]).map(n=>`<sup>${oi(n)}</sup>`).join('')}<span>${r.i}</span></button></td>
+    <td class="c-ind">${cell(r.ind)}</td><td class="c-co">${cell(r.co)}</td><td class="c-fu">${cell(r.fu)}</td><td class="sec">${r.sec}</td></tr>`).join('')).join('')
     :`<tr><td colspan="5" class="empty" data-l="">Nothing matches "${esc(st.q)}". Try "dividend", "bond" or "s.106".</td></tr>`;
   $('#tbl').innerHTML=head+`<tbody>${body}</tbody>`;
 };
-const used=n=>D.filter(r=>(r.o||[]).includes(n)||['ind','co','fu'].some(k=>(r[k].o||[]).includes(n))).map(r=>`${r.p}${/gain/i.test(r.i)?' (gain)':''}`);
-$('#ol').innerHTML=OPEN.map((o,i)=>{const u=used(i+1);return `<li id="oi-${i+1}"${o[3]?' class="closed"':''}><span class="num">${i+1}</span><h3>${o[0]}</h3><p>${o[1]} <b>${o[3]?'Status:':'Check:'}</b> ${o[2]}</p><p class="used">${o[3]?'No longer referenced in the matrix':u.length?'In the matrix: '+[...new Set(u)].join(', '):'Underlies every creditable cell'}</p></li>`}).join('');
+const exs=()=>{
+  $('#tabs').innerHTML=EX.map((e,i)=>`<button type="button" role="tab" data-ex="${i}" aria-selected="${st.ex===i}">${e.t}</button>`).join('');
+  const e=EX[st.ex];
+  $('#ex').innerHTML=`<p class="d">${e.d}</p><div class="tw scroll"><table><thead><tr><th></th>${e.c.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${e.r.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${e.n?`<p class="n">${e.n}</p>`:''}`;
+};
+$('#ol').innerHTML=OPEN.map((o,i)=>`<li id="oi-${i+1}"${o[3]?' class="closed"':''}><span class="num">${i+1}</span><h3>${o[0]}</h3><p>${o[1]}</p><p><b>${o[3]?'Status:':'Check:'}</b> ${o[2]}</p></li>`).join('');
+$('#src').innerHTML=SRC.map(s=>`<li>${s[0]} <span>· ${s[1]}</span></li>`).join('');
 
+const setH=k=>{st.h=k;document.body.dataset.sel=k;try{localStorage.setItem('tc-h',k)}catch(e){}seg();res()};
+const showRes=()=>{const el=$('#res'),t=el.getBoundingClientRect();if(t.top<0||t.top>innerHeight-120)el.scrollIntoView({block:'start'})};
 document.addEventListener('click',e=>{
-  if(e.target.closest('.oi'))return;
-  const sb=e.target.closest('[data-sel]');if(sb&&sb.tagName==='BUTTON'){st.sel=sb.dataset.sel;document.body.dataset.sel=st.sel;hlg();return}
+  const hb=e.target.closest('[data-h]');if(hb){setH(hb.dataset.h);return}
+  const ch=e.target.closest('[data-row]');if(ch){st.row=ch.dataset.row;chips();res();if(innerWidth<=900)showRes();return}
   const ca=e.target.closest('[data-cat]');if(ca){st.cat=ca.dataset.cat;cats();table();return}
-  const rb=e.target.closest('[data-row]');if(rb){const id=rb.dataset.row;st.open.has(id)?st.open.delete(id):st.open.add(id);table();return}
+  const xb=e.target.closest('[data-ex]');if(xb){st.ex=+xb.dataset.ex;exs();return}
+  if(e.target.closest('.oi'))return;
+  const op=e.target.closest('[data-open]');if(op){st.row=op.dataset.open;chips();res();$('#finder').scrollIntoView({block:'start'});return}
+  if(e.target.closest('#copy')){
+    const r=D.find(x=>x.id===st.row),c=r[st.h],h=H.find(x=>x.k===st.h),btn=$('#copy');
+    const lines=[`${r.p} · ${r.i} (${h.l}) · ${r.sec}`];
+    if(c.s){lines.push(`Deducted at source: ${c.s}${c.sx?' ('+c.sx+')':''}`,`Treatment: ${c.t?TAG[c.t][0]:'Not stated'}`,`Income finally bears: ${c.b?holderRate(c)+'% ('+bear(c)+')':'Not stated'}`,'Uplifts: '+UPL)}
+    else lines.push(`Tax: ${c.pre?c.pre+': ':''}${c.v}${c.vx?' ('+c.vx+')':''}`);
+    if(c.n)lines.push(c.n);
+    lines.push('Source: UCB Investment TaxCompass, matrix of 30 Nov 2026. Internal reference; confirm before advising.');
+    const done=m=>{btn.textContent=m;setTimeout(()=>{if(btn.isConnected)btn.textContent='Copy this answer'},1800)};
+    try{navigator.clipboard.writeText(lines.join('\n')).then(()=>done('Copied ✓'),()=>done('Copy blocked: select the text instead'))}catch(err){done('Copy blocked: select the text instead')}
+  }
 });
 $('#q').addEventListener('input',e=>{st.q=e.target.value;table()});
-hlg();cats();table();
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='amt'){st.amt=num(t.value);syncEst()}else if(t.id==='inc'){st.inc=num(t.value);calc()}});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='band'){st.band=+t.value;syncEst()}else if(t.id==='corpSel'){st.corp=+t.value;syncEst()}else if(t.id==='bt'){st.bt=t.checked;syncEst()}
+  else if(t.id==='cat'){st.cat=t.value;calc()}else if(t.id==='par'){st.par=t.checked;calc()}else if(t.id==='amt'||t.id==='inc'){t.value=fmt(num(t.value))}});
+document.body.dataset.sel=st.h;
+seg();chips();res();cats();table();exs();calc();
 }
 </script>
 </body>
